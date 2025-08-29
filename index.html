@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Ulasan Produk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2D2D2D;
+            --secondary-color: #FFD700;
+            --card-background: #FFFFFF;
+            --text-color: #333333;
+            --light-text-color: #888888;
+            --border-color: #E0E0E0;
+            --gradient-start: #ECE9E6; /* Abu-abu terang */
+            --gradient-end: #FFFFFF; /* Putih */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(45, 45, 45, 0.1);
+            outline: none;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--border-color);
+            direction: rtl;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            cursor: pointer;
+            width: 32px;
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+
+        .rating label:before {
+            content: '★';
+        }
+
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--card-background);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #555555;
+            transform: translateY(-2px);
+        }
+
+        .reviews-section {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .reviews-section h3 {
+            color: var(--text-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .review-item {
+            background-color: #F8F9FA;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #E9ECEF;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .review-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .review-username {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .review-rating {
+            color: var(--secondary-color);
+            font-size: 24px;
+        }
+
+        .review-comment {
+            color: var(--light-text-color);
+            line-height: 1.6;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: var(--light-text-color);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Berikan Ulasan Anda</h2>
+    <form id="reviewForm">
+        <div class="form-group">
+            <label for="username">Nama Pengguna</label>
+            <input type="text" id="username" name="username" placeholder="Masukkan nama Anda" required>
+        </div>
+        <div class="form-group">
+            <label>Peringkat</label>
+            <div class="rating">
+                <input type="radio" id="star5" name="rating" value="5" required><label for="star5"></label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4"></label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3"></label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2"></label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1"></label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="comment">Komentar</label>
+            <textarea id="comment" name="comment" rows="5" placeholder="Tulis komentar Anda di sini..." required></textarea>
+        </div>
+        <button type="submit">Kirim Ulasan</button>
+    </form>
+    
+    <div class="reviews-section">
+        <h3>Ulasan Pengguna</h3>
+        <div id="reviewsList">
+            <p class="no-reviews" id="noReviewsMessage">Belum ada ulasan. Jadilah yang pertama!</p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
